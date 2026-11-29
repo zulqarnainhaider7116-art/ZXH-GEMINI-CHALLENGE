@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZXH OFFICIAL | Command Center</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand-mark">
+        <span class="brand-name">ZXH COMMAND</span>
+        <span class="brand-tagline">SECURE ADMIN ARCHITECTURE</span>
+      </a>
+      <div style="display:flex;gap:12px;align-items:center;">
+        <a href="/" class="btn btn-outline" style="padding:8px 14px;font-size:0.75rem;">Public Site</a>
+        <button type="button" id="logoutBtn" class="btn btn-danger" style="display:none;">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding:48px 20px 80px;">
+    <!-- LOGIN PANEL -->
+    <section id="loginSection" style="max-width:440px;margin:40px auto;">
+      <div class="contact-panel">
+        <div class="section-kicker">AUTHENTICATION REQUIRED</div>
+        <h1 class="font-display" style="font-size:1.7rem;margin-bottom:18px;">Admin <span class="gold-text">Sign In</span></h1>
+        <form id="adminLoginForm">
+          <div class="form-group">
+            <label class="form-label" for="adminEmail">Admin Email</label>
+            <input type="email" id="adminEmail" class="input-luxury" value="admin@zxhofficial.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="adminPassword">Password</label>
+            <input type="password" id="adminPassword" class="input-luxury" placeholder="Enter admin password" required />
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%;">Authenticate Session</button>
+          <div class="status-banner" id="loginStatus"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- AUTHENTICATED DASHBOARD -->
+    <section id="dashboardSection" style="display:none;">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker" id="adminIdentityLabel">AUTHENTICATED</div>
+          <h1 class="section-title">ZXH <span class="gold-text">Control Center</span></h1>
+        </div>
+      </div>
+
+      <!-- CREATE PROJECT & TOOL FORMS -->
+      <div class="contact-grid" style="margin-bottom:48px;">
+        <form class="contact-panel" id="createProjectForm">
+          <h2 class="font-display" style="font-size:1.25rem;margin-bottom:16px;">Add Portfolio Project</h2>
+          <div class="form-group">
+            <label class="form-label">Project Title</label>
+            <input type="text" id="projTitle" class="input-luxury" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select id="projCategory" class="select-luxury">
+              <option value="Web Platform">Web Platform</option>
+              <option value="Bot Architecture">Bot Architecture</option>
+              <option value="Media Systems">Media Systems</option>
+              <option value="Security">Security</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Architecture Stack</label>
+            <input type="text" id="projArch" class="input-luxury" placeholder="Node.js • WebGL • SQLite" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Live URL</label>
+            <input type="text" id="projUrl" class="input-luxury" value="https://zxh-official-tools.pages.dev/" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Executive Summary</label>
+            <textarea id="projSummary" rows="2" class="textarea-luxury" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%;">Publish Project</button>
+        </form>
+
+        <form class="contact-panel" id="createToolForm">
+          <h2 class="font-display" style="font-size:1.25rem;margin-bottom:16px;">Register Live Tool</h2>
+          <div class="form-group">
+            <label class="form-label">Tool Name</label>
+            <input type="text" id="toolName" class="input-luxury" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select id="toolCategory" class="select-luxury">
+              <option value="Developer">Developer</option>
+              <option value="Security">Security</option>
+              <option value="Utilities">Utilities</option>
+              <option value="Design">Design</option>
+              <option value="Cloud Suite">Cloud Suite</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Endpoint or External URL</label>
+            <input type="text" id="toolUrl" class="input-luxury" placeholder="https://... or builtin:tool-id" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tool Description</label>
+            <textarea id="toolDesc" rows="4" class="textarea-luxury" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%;">Deploy to Directory</button>
+        </form>
+      </div>
+
+      <!-- INBOX MESSAGES -->
+      <div style="margin-bottom:48px;">
+        <h2 class="font-display" style="font-size:1.4rem;margin-bottom:18px;">Client Inquiries (<span id="msgCount">0</span>)</h2>
+        <div class="cards-grid" id="adminMessagesGrid"></div>
+      </div>
+
+      <!-- MANAGE PROJECTS & TOOLS -->
+      <div class="contact-grid">
+        <div>
+          <h2 class="font-display" style="font-size:1.3rem;margin-bottom:16px;">Active Projects</h2>
+          <div id="adminProjectsList" style="display:flex;flex-direction:column;gap:12px;"></div>
+        </div>
+        <div>
+          <h2 class="font-display" style="font-size:1.3rem;margin-bottom:16px;">Active Directory Tools</h2>
+          <div id="adminToolsList" style="display:flex;flex-direction:column;gap:12px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>
