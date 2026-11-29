@@ -3,15 +3,11 @@ const bcrypt = require('bcryptjs');
 const path = require('path');
 const fs = require('fs');
 
-const dataDir = path.join(__dirname, '..', 'data');
-if (!fs.existsSync(dataDir)) {
-  fs.mkdirSync(dataDir, { recursive: true });
-}
-
+const dataDir = process.env.VERCEL ? '/tmp' : path.join(__dirname, '..', 'data');
+if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
 const dbPath = path.join(dataDir, 'zxh.db');
 const db = new Database(dbPath);
 
-// Enable WAL mode for high concurrency and performance
 db.pragma('journal_mode = WAL');
 db.pragma('foreign_keys = ON');
 
@@ -23,7 +19,6 @@ function initDatabase() {
       password_hash TEXT NOT NULL,
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     );
-
     CREATE TABLE IF NOT EXISTS projects (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       title TEXT NOT NULL,
@@ -34,7 +29,6 @@ function initDatabase() {
       featured INTEGER DEFAULT 1,
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     );
-
     CREATE TABLE IF NOT EXISTS tools (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       name TEXT NOT NULL,
@@ -44,7 +38,6 @@ function initDatabase() {
       status TEXT DEFAULT 'ACTIVE',
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     );
-
     CREATE TABLE IF NOT EXISTS messages (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       full_name TEXT NOT NULL,
@@ -56,118 +49,37 @@ function initDatabase() {
     );
   `);
 
-  // Seed default Admin from environment variables
   const adminEmail = (process.env.ADMIN_EMAIL || 'admin@zxhofficial.com').toLowerCase().trim();
   const adminPass = process.env.ADMIN_PASSWORD || 'ZXH@Luxury2026!Strong';
-
-  const existingAdmin = db.prepare('SELECT id FROM admins WHERE email = ?').get(adminEmail);
-  if (!existingAdmin) {
+  if (!db.prepare('SELECT id FROM admins WHERE email = ?').get(adminEmail)) {
     const hash = bcrypt.hashSync(adminPass, 12);
     db.prepare('INSERT INTO admins (email, password_hash) VALUES (?, ?)').run(adminEmail, hash);
   }
 
-  // Seed initial Projects if empty
-  const projectCount = db.prepare('SELECT COUNT(*) as count FROM projects').get().count;
-  if (projectCount === 0) {
-    const insertProject = db.prepare(`
-      INSERT INTO projects (title, category, summary, architecture, live_url, featured)
-      VALUES (?, ?, ?, ?, ?, ?)
-    `);
-
-    const seedProjects = [
-      [
-        'ZXH Enterprise Toolkit Hub',
-        'Web Platform',
-        'Unified cloud utility ecosystem engineered for instant developer workflows, asset inspection, and real-time data synchronization.',
-        'Vanilla ES6+ • Modular CSS3 • Edge CDN • Real-Time Sync Engine',
-        'https://zxh-official-tools.pages.dev/',
-        1
-      ],
-      [
-        'ZXH MD Automation Engine',
-        'Bot Architecture',
-        'High-concurrency multi-device automation and group governance engine with role-based permissions and automated command routing.',
-        'Node.js • Event-Driven Socket Layer • Queue Worker Architecture',
-        '#contact',
-        1
-      ],
-      [
-        'ZXH Universal Media Streamer',
-        'Media Systems',
-        'Adaptive low-latency web media player supporting multi-source stream parsing, custom aspect controls, and mobile gesture navigation.',
-        'HTML5 Media API • Custom Stream Resolver • Responsive UI',
-        '#tools',
-        1
-      ],
-      [
-        'ZXH Source Shield Obfuscator',
-        'Security',
-        'Client-side and server-assisted JavaScript AST transformation pipeline protecting proprietary frontend logic against reverse engineering.',
-        'AST Parser • Control-Flow Flattening • Zero-Dependency Runtime',
-        '#tools',
-        1
-      ]
+  if (db.prepare('SELECT COUNT(*) AS count FROM projects').get().count === 0) {
+    const insert = db.prepare('INSERT INTO projects (title, category, summary, architecture, live_url, featured) VALUES (?, ?, ?, ?, ?, ?)');
+    const items = [
+      ['ZXH Enterprise Toolkit Hub','Web Platform','Unified cloud utility ecosystem for developer workflows and real-time tools.','Vanilla ES6+ • Modular CSS3 • Edge CDN','https://zxh-official-tools.pages.dev/',1],
+      ['ZXH MD Automation Engine','Bot Architecture','Multi-device automation and group governance engine.','Node.js • Event-driven sockets • Queue workers','#contact',1],
+      ['ZXH Universal Media Streamer','Media Systems','Adaptive web media player with multi-source stream support.','HTML5 Media API • Responsive UI','#tools',1],
+      ['ZXH Source Shield Obfuscator','Security','JavaScript source protection and transformation pipeline.','AST Parser • Control-flow transformation','#tools',1]
     ];
-
-    const tx = db.transaction((items) => {
-      for (const item of items) insertProject.run(...item);
-    });
-    tx(seedProjects);
+    const tx = db.transaction(rows => rows.forEach(row => insert.run(...row)));
+    tx(items);
   }
 
-  // Seed initial Tools if empty
-  const toolCount = db.prepare('SELECT COUNT(*) as count FROM tools').get().count;
-  if (toolCount === 0) {
-    const insertTool = db.prepare(`
-      INSERT INTO tools (name, category, description, endpoint_or_url, status)
-      VALUES (?, ?, ?, ?, ?)
-    `);
-
-    const seedTools = [
-      [
-        'JSON Schema & Payload Validator',
-        'Developer',
-        'Format, minify, and validate nested JSON payloads with instant syntax diagnostics.',
-        'builtin:json-formatter',
-        'ACTIVE'
-      ],
-      [
-        'Cryptographic Hash & Token Studio',
-        'Security',
-        'Generate WebCrypto SHA-256 digests and high-entropy API keys directly in browser memory.',
-        'builtin:crypto-gen',
-        'ACTIVE'
-      ],
-      [
-        'Base64 & URL Encoder Suite',
-        'Utilities',
-        'Lossless UTF-8 Base64 encoding/decoding and URI component sanitization.',
-        'builtin:base64-tool',
-        'ACTIVE'
-      ],
-      [
-        'ZXH Live Tools Portal',
-        'Cloud Suite',
-        'External production hub hosting 20+ specialized web utilities by ZULQARNAIN X HAIDER.',
-        'https://zxh-official-tools.pages.dev/',
-        'ACTIVE'
-      ],
-      [
-        'CSS Luxury Gradient & Contrast Lab',
-        'Design',
-        'Calculate WCAG contrast ratios and generate metallic gold linear-gradient tokens.',
-        'builtin:contrast-lab',
-        'ACTIVE'
-      ]
+  if (db.prepare('SELECT COUNT(*) AS count FROM tools').get().count === 0) {
+    const insert = db.prepare('INSERT INTO tools (name, category, description, endpoint_or_url, status) VALUES (?, ?, ?, ?, ?)');
+    const items = [
+      ['JSON Schema & Payload Validator','Developer','Format, minify and validate JSON payloads.','builtin:json-formatter','ACTIVE'],
+      ['Cryptographic Hash & Token Studio','Security','Generate SHA-256 digests and secure tokens.','builtin:crypto-gen','ACTIVE'],
+      ['Base64 & URL Encoder Suite','Utilities','Encode and decode Base64 and URL values.','builtin:base64-tool','ACTIVE'],
+      ['ZXH Live Tools Portal','Cloud Suite','Production hub for ZXH web utilities.','https://zxh-official-tools.pages.dev/','ACTIVE'],
+      ['CSS Luxury Gradient & Contrast Lab','Design','Generate metallic gold gradients and contrast tokens.','builtin:contrast-lab','ACTIVE']
     ];
-
-    const tx = db.transaction((items) => {
-      for (const item of items) insertTool.run(...item);
-    });
-    tx(seedTools);
+    const tx = db.transaction(rows => rows.forEach(row => insert.run(...row)));
+    tx(items);
   }
 }
-
 initDatabase();
-
 module.exports = db;
