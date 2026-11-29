@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ZXH OFFICIAL — Luxury Digital Architecture, Interactive 3D Web Systems, AI Tools, and Custom Engineering by ZULQARNAIN X HAIDER." />
+  <title>ZXH OFFICIAL | BRAND ALWAYS ZXH-OFFICIAL</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-mark" aria-label="ZXH OFFICIAL Home">
+        <span class="brand-name">ZXH OFFICIAL</span>
+        <span class="brand-tagline">BRAND ALWAYS ZXH-OFFICIAL</span>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation" aria-expanded="false">☰</button>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#projects">Portfolio</a></li>
+          <li><a href="#tools">Live Tools</a></li>
+          <li><a href="#ai-concierge">AI Assistant</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="/admin.html" class="nav-admin-link">Admin Portal</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. HERO WITH INTERACTIVE 3D -->
+    <section class="container hero-section" aria-labelledby="heroHeading">
+      <div>
+        <div class="hero-eyebrow">ZULQARNAIN X HAIDER • LEAD ARCHITECT</div>
+        <h1 class="hero-title" id="heroHeading">
+          Sovereign <span class="gold-text">Digital Luxury</span> &amp; Precision Engineering
+        </h1>
+        <p class="hero-subtitle">
+          Bespoke full-stack web architectures, interactive WebGL 3D environments, autonomous bot engines, and zero-bloat developer utilities crafted under one signature standard: <strong>BRAND ALWAYS ZXH-OFFICIAL</strong>.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-gold">Explore Portfolio</a>
+          <a href="#ai-concierge" class="btn btn-outline">Consult ZXH AI</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div>
+            <div class="metric-val" id="metricProjects">4+</div>
+            <div class="metric-label">Flagship Systems</div>
+          </div>
+          <div>
+            <div class="metric-val" id="metricTools">5+</div>
+            <div class="metric-label">Active Utilities</div>
+          </div>
+          <div>
+            <div class="metric-val">99.9%</div>
+            <div class="metric-label">Uptime Architecture</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-canvas-frame" aria-label="Interactive 3D Metallic Gold Monolith">
+        <canvas id="hero3dCanvas"></canvas>
+        <div class="canvas-controls" role="group" aria-label="3D Sculpture Geometry Controls">
+          <button type="button" class="shape-btn active" data-geometry="monolith">Gold Monolith</button>
+          <button type="button" class="shape-btn" data-geometry="crown">Torus Crown</button>
+          <button type="button" class="shape-btn" data-geometry="astrolabe">Astrolabe</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PROJECTS PORTFOLIO -->
+    <section class="section" id="projects" aria-labelledby="projectsHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">CURATED WORK</div>
+            <h2 class="section-title" id="projectsHeading">Flagship <span class="gold-text">Portfolio</span></h2>
+          </div>
+          <div class="filter-bar" id="projectFilters" role="group" aria-label="Filter projects by category">
+            <button type="button" class="pill-btn active" data-cat="ALL">All Systems</button>
+            <button type="button" class="pill-btn" data-cat="Web Platform">Web Platform</button>
+            <button type="button" class="pill-btn" data-cat="Bot Architecture">Bot Architecture</button>
+            <button type="button" class="pill-btn" data-cat="Media Systems">Media Systems</button>
+            <button type="button" class="pill-btn" data-cat="Security">Security</button>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="projectsGrid" aria-live="polite">
+          <p class="card-desc">Loading portfolio systems...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DYNAMIC LIVE TOOLS DIRECTORY -->
+    <section class="section" id="tools" aria-labelledby="toolsHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">REAL-TIME DIRECTORY</div>
+            <h2 class="section-title" id="toolsHeading">Live <span class="gold-text">Tools Suite</span></h2>
+          </div>
+        </div>
+
+        <div class="tools-toolbar">
+          <div class="search-box">
+            <label for="toolSearchInput" class="sr-only" style="position:absolute;left:-9999px;">Search tools</label>
+            <input type="search" id="toolSearchInput" class="input-luxury" placeholder="Search live tools by keyword, function, or category..." />
+          </div>
+          <div class="filter-bar" id="toolCategoryFilters" role="group" aria-label="Filter tools by category">
+            <button type="button" class="pill-btn active" data-tcat="ALL">All</button>
+            <button type="button" class="pill-btn" data-tcat="Developer">Developer</button>
+            <button type="button" class="pill-btn" data-tcat="Security">Security</button>
+            <button type="button" class="pill-btn" data-tcat="Utilities">Utilities</button>
+            <button type="button" class="pill-btn" data-tcat="Design">Design</button>
+            <button type="button" class="pill-btn" data-tcat="Cloud Suite">Cloud Suite</button>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="toolsGrid" aria-live="polite">
+          <p class="card-desc">Initializing tools directory...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WORKING AI ASSISTANT -->
+    <section class="section" id="ai-concierge" aria-labelledby="aiHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">INTELLIGENT INTERFACE</div>
+            <h2 class="section-title" id="aiHeading">ZXH <span class="gold-text">AI Concierge</span></h2>
+          </div>
+        </div>
+
+        <div class="ai-shell">
+          <div class="ai-topbar">
+            <div>
+              <strong>ZXH-CORE INTELLIGENCE</strong>
+              <div style="font-size:0.75rem;color:var(--text-secondary);">Server-Secured Proxy Architecture</div>
+            </div>
+            <div class="ai-status">
+              <span class="status-dot"></span>
+              <span id="aiModeLabel">READY</span>
+            </div>
+          </div>
+
+          <div class="ai-messages" id="aiMessages" role="log" aria-live="polite">
+            <div class="msg-bubble msg-ai">
+              Welcome to <strong>ZXH OFFICIAL</strong>. I am the architectural assistant for <strong>ZULQARNAIN X HAIDER</strong>. Ask about our live portfolio, security engineering, or custom build availability.
+            </div>
+          </div>
+
+          <div class="ai-prompts">
+            <button type="button" class="pill-btn ai-quick" data-prompt="Who is behind ZXH OFFICIAL?">Founder &amp; Vision</button>
+            <button type="button" class="pill-btn ai-quick" data-prompt="List all flagship projects in the portfolio.">Portfolio Overview</button>
+            <button type="button" class="pill-btn ai-quick" data-prompt="What live developer tools are available?">Available Tools</button>
+          </div>
+
+          <form class="ai-form" id="aiForm">
+            <label for="aiPromptInput" style="position:absolute;left:-9999px;">Ask ZXH AI Assistant</label>
+            <input type="text" id="aiPromptInput" class="input-luxury" placeholder="Enter your query for ZXH AI..." required maxlength="800" />
+            <button type="submit" class="btn btn-gold" id="aiSubmitBtn">Transmit</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FUNCTIONAL CONTACT SYSTEM -->
+    <section class="section" id="contact" aria-labelledby="contactHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">COMMISSION &amp; INQUIRY</div>
+            <h2 class="section-title" id="contactHeading">Direct <span class="gold-text">Command Desk</span></h2>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-panel">
+            <h3 class="font-display" style="font-size:1.35rem;margin-bottom:12px;">ZULQARNAIN X HAIDER</h3>
+            <p class="card-desc">
+              Every inquiry submitted here is validated, persisted in the ZXH SQLite command database, and reviewed directly by the lead architect.
+            </p>
+            <div class="card-meta">
+              <div><strong>Brand Identity:</strong> ZXH OFFICIAL</div>
+              <div><strong>Signature Standard:</strong> BRAND ALWAYS ZXH-OFFICIAL</div>
+              <div><strong>Live Hub:</strong> zxh-official-tools.pages.dev</div>
+            </div>
+          </div>
+
+          <form class="contact-panel" id="contactForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="contactName">Full Name</label>
+              <input type="text" id="contactName" class="input-luxury" placeholder="Enter your full name" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contactEmail">Email Address</label>
+              <input type="email" id="contactEmail" class="input-luxury" placeholder="name@domain.com" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contactSubject">Project / Inquiry Subject</label>
+              <input type="text" id="contactSubject" class="input-luxury" placeholder="Custom Web Platform / Bot / Security Audit" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contactMessage">Technical Brief</label>
+              <textarea id="contactMessage" rows="4" class="textarea-luxury" placeholder="Describe your requirements, timeline, and objectives..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-gold" id="contactSubmitBtn" style="width:100%;">Dispatch Inquiry</button>
+            <div class="status-banner" id="contactStatus" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="gold-text">ZXH OFFICIAL</strong> — Engineered by <strong>ZULQARNAIN X HAIDER</strong>
+      </div>
+      <div>BRAND ALWAYS ZXH-OFFICIAL • &copy; 2026 All Rights Reserved</div>
+    </div>
+  </footer>
+
+  <!-- Interactive Tool & Case Study Modal -->
+  <div class="modal-backdrop" id="utilityModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="font-display gold-text" id="modalTitle">Utility</h3>
+        <button type="button" class="pill-btn" id="closeModalBtn">Close ✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script type="module" src="/js/hero3d.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
